@@ -34,7 +34,7 @@ const faqs = [
 
 const Faq = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto max-w-4xl px-4 md:px-6">
         <div className="text-center">
           <h2 className="text-3xl font-bold text-primary md:text-4xl">

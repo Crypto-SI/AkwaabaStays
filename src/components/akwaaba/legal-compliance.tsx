@@ -4,7 +4,7 @@ import { Shield } from 'lucide-react';
 
 const LegalCompliance = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <Alert className="bg-card shadow-sm border-primary/20">
           <Shield className="h-5 w-5 text-primary" />

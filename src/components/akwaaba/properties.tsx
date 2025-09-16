@@ -30,7 +30,7 @@ const properties = [
 
 const Properties = () => {
   return (
-    <section className="py-16 md:py-24 bg-white/50">
+    <section className="py-16 md:py-24 bg-white/50 animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto">
           <Badge variant="outline" className="text-accent border-accent mb-2">

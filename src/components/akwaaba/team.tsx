@@ -39,7 +39,7 @@ const partners = [
 
 const Team = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-primary md:text-4xl">Team & Advisors</h2>

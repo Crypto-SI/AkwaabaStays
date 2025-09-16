@@ -15,7 +15,7 @@ const opportunities = [
 
 const ProblemOpportunity = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid gap-8 md:grid-cols-2 lg:gap-12">
           <Card className="bg-card shadow-lg">

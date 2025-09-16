@@ -4,7 +4,7 @@ import { Layers, KeyRound, Flame } from 'lucide-react';
 
 const TokensUtility = () => {
   return (
-    <section className="py-16 md:py-24 bg-background">
+    <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-primary md:text-4xl">Tokens & Utility</h2>
@@ -23,7 +23,7 @@ const TokensUtility = () => {
                 <Badge variant="outline" className="border-accent text-accent">ERC-20</Badge>
               </div>
               <CardDescription className="pt-2">
-                Your direct stake in an individual property, e.g., $CAPECOAST.
+                Your direct stake in an individual property, e.g., $ABURI-MOUNTAIN-VIEW.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-base">

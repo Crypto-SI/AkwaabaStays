@@ -23,7 +23,7 @@ const quotes = [
 
 const SocialProof = () => {
   return (
-    <section className="py-16 md:py-24 bg-white/50">
+    <section className="py-16 md:py-24 bg-white/50 animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
         <p className="text-center text-sm uppercase tracking-widest text-muted-foreground">In The Press</p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
