@@ -1,8 +1,7 @@
 
-
 "use client";
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useContext } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -13,6 +12,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import FundingHeader from './funding-header';
 import Footer from './footer';
 import { Label } from '../ui/label';
+import { WalletContext } from '@/components/akwaaba/wallet-provider';
+import { cn } from '@/lib/utils';
+import { CheckCircle, XCircle } from 'lucide-react';
 
 const stats = [
     { label: "Total Value Locked", value: "$12.5M" },
@@ -24,6 +26,8 @@ const tokenPrice = 0.00035;
 const fundingGoal = 350000;
 const totalTokens = 1000000000;
 const minInvestment = 100;
+const requiredChaletBalance = 100;
+
 
 const fundingDistribution = [
     { label: "Token Distribution", value: `${totalTokens.toLocaleString()} Tokens` },
@@ -36,6 +40,10 @@ const FundingPage = () => {
     const { toast } = useToast();
     const [quantity, setQuantity] = useState<number | string>((minInvestment / tokenPrice).toLocaleString());
     const [usdAmount, setUsdAmount] = useState<number | string>(minInvestment);
+    const { chaletBalance, usdcBalance, setConnectWalletOpen } = useContext(WalletContext);
+
+
+    const isEligible = chaletBalance >= requiredChaletBalance;
 
     const eligibilityImage = PlaceHolderImages.find(p => p.id === 'funding-eligibility-coin');
     const propertyImage = PlaceHolderImages.find(p => p.id === 'funding-property');
@@ -80,8 +88,25 @@ const FundingPage = () => {
     }, [usdAmount]);
     
     const handleBuy = () => {
+        if (!isEligible) {
+            toast({
+                title: 'Eligibility Check Failed',
+                description: `You need at least ${requiredChaletBalance} $CHALET tokens to invest.`,
+                variant: 'destructive'
+            });
+            return;
+        }
+
         const numQuantity = Number(String(quantity).replace(/,/g, ''));
         if (totalCost >= minInvestment) {
+             if (totalCost > usdcBalance) {
+                toast({
+                    title: 'Insufficient USDC Balance',
+                    description: `Your wallet has $${usdcBalance.toLocaleString()} USDC, but the cost is $${totalCost.toLocaleString()}.`,
+                    variant: 'destructive'
+                });
+                return;
+            }
             toast({
                 title: 'Purchase processing...',
                 description: `You are about to purchase ${numQuantity.toLocaleString()} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
@@ -114,9 +139,18 @@ const FundingPage = () => {
                         <div className="p-8 md:p-10">
                             <p className="text-sm font-semibold text-accent">ELIGIBILITY CHECK</p>
                             <h3 className="text-2xl font-bold text-primary mt-2">Hold $CHALET to Invest</h3>
-                            <p className="mt-2 text-muted-foreground">You need to hold a minimum of 100 $CHALET tokens to participate in this funding round. Connect your wallet to check your balance.</p>
-                            <Button variant="outline" className="mt-6" onClick={() => toast({ title: 'Checking Wallet Balance...', description: 'This feature is a prototype.' })}>
-                                Check Wallet Balance
+                            <p className="mt-2 text-muted-foreground">You need to hold a minimum of {requiredChaletBalance.toLocaleString()} $CHALET tokens to participate in this funding round. Connect your wallet to check your balance.</p>
+                            <div className={cn(
+                                "mt-4 flex items-center gap-3 rounded-md p-3 text-sm font-medium",
+                                isEligible ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                            )}>
+                                {isEligible ? <CheckCircle className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
+                                <span>
+                                    Your Balance: {chaletBalance.toLocaleString()} $CHALET. {isEligible ? "You are eligible." : "You are not eligible."}
+                                </span>
+                            </div>
+                            <Button variant="outline" className="mt-4" onClick={() => setConnectWalletOpen(true)}>
+                                Manage Wallet Balance
                             </Button>
                         </div>
                         <div className="relative h-64 md:h-full">
@@ -149,11 +183,17 @@ const FundingPage = () => {
                                     <Input id="usd_amount" type="number" value={usdAmount} onChange={handleUsdAmountChange} min={minInvestment} step="10" placeholder="100" />
                                 </div>
                             </div>
+                            <div className="flex justify-between items-center text-sm text-muted-foreground mb-4">
+                                <span>Your USDC Balance</span>
+                                <span>${usdcBalance.toLocaleString()}</span>
+                            </div>
                             <div className="flex justify-between items-center font-bold text-lg mb-6">
                                 <span>Total Cost</span>
                                 <span>${totalCost.toLocaleString()}</span>
                             </div>
-                            <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80" onClick={handleBuy}>Buy Tokens</Button>
+                            <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80" onClick={handleBuy} disabled={!isEligible}>
+                                {!isEligible ? 'Ineligible to Buy' : 'Buy Tokens'}
+                            </Button>
                         </div>
                     </div>
                 </Card>
