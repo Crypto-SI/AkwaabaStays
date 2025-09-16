@@ -81,9 +81,9 @@ const archivedProposals = [
 
 
 const votingPower = {
-    propertyTokens: 15,
+    propertyTokens: 150000000,
     governanceNfts: 2,
-    total: 17,
+    total: 150000002,
 };
 
 const treasury = {
@@ -185,16 +185,16 @@ const DaoPage = () => {
                                     <CardContent className="space-y-4">
                                         <div className="flex justify-between items-center text-sm">
                                             <span className="text-muted-foreground">Property Tokens Held</span>
-                                            <span className="font-bold">{votingPower.propertyTokens}</span>
+                                            <span className="font-bold">{votingPower.propertyTokens.toLocaleString()}</span>
                                         </div>
                                         <div className="flex justify-between items-center text-sm">
                                             <span className="text-muted-foreground">Governance NFTs</span>
-                                            <span className="font-bold">{votingPower.governanceNfts}</span>
+                                            <span className="font-bold">{votingPower.governanceNfts.toLocaleString()}</span>
                                         </div>
                                         <hr />
                                         <div className="flex justify-between items-center font-bold text-base">
                                             <span>Total Voting Weight</span>
-                                            <span>{votingPower.total}</span>
+                                            <span>{votingPower.total.toLocaleString()}</span>
                                         </div>
                                     </CardContent>
                                 </Card>
@@ -330,3 +330,5 @@ const DaoPage = () => {
 };
 
 export default DaoPage;
+
+    
