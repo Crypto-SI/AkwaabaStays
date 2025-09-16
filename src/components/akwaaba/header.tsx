@@ -31,6 +31,9 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
         <Logo />
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
+            <Link href="/funding">Funding</Link>
+          </Button>
+          <Button variant="outline" asChild>
             <Link href="/prototype">Prototype</Link>
           </Button>
           <Button variant="outline" onClick={onDownloadLitepaper} className="hidden sm:flex border-accent text-accent hover:bg-accent/10 hover:text-accent">

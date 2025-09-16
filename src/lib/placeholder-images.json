@@ -107,6 +107,24 @@
       "description": "Trust badge placeholder.",
       "imageUrl": "https://picsum.photos/seed/badge3/150/60",
       "imageHint": "compliance badge"
+    },
+    {
+      "id": "funding-eligibility-coin",
+      "description": "A golden coin representing the $CHALET token.",
+      "imageUrl": "https://picsum.photos/seed/chalet-coin/600/400",
+      "imageHint": "gold coin"
+    },
+    {
+      "id": "funding-property",
+      "description": "A beautiful modern chalet for the funding page.",
+      "imageUrl": "https://picsum.photos/seed/funding-chalet/800/600",
+      "imageHint": "modern chalet"
+    },
+    {
+      "id": "funding-legal",
+      "description": "A person signing a legal document.",
+      "imageUrl": "https://picsum.photos/seed/legal-doc/1200/400",
+      "imageHint": "signing document"
     }
   ]
 }
