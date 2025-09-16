@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
         <Logo />
         <div className="flex items-center gap-2">
           <Button variant="outline" asChild>
-            <Link href="/funding">Funding</Link>
+            <Link href="/brand">Brand</Link>
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
