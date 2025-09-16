@@ -15,6 +15,13 @@ import { ArrowDownLeft, ArrowUpRight, CheckCircle, XCircle } from 'lucide-react'
 import UsdcTokenIcon from './icons/usdc-token-icon';
 import EthTokenIcon from './icons/eth-token-icon';
 import ChaletTokenIcon from './icons/chalet-token-icon';
+import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious,
+} from "@/components/ui/carousel";
 
 const proposals = [
     {
@@ -79,15 +86,29 @@ const archivedProposals = [
     },
 ];
 
-
-const votingPower = {
-    propertyTokens: 150000000,
-    governanceNfts: 2,
-    get total() {
-        const tokenVotes = this.propertyTokens / 1000000;
-        return tokenVotes + this.governanceNfts;
+const votingPowerByProperty = [
+    {
+        name: "Cape Coast Chalet",
+        propertyTokens: 150000000,
+        governanceNfts: 2,
+    },
+    {
+        name: "Aburi Mountain View",
+        propertyTokens: 75000000,
+        governanceNfts: 1,
+    },
+    {
+        name: "Ada Riverside Escape",
+        propertyTokens: 250000000,
+        governanceNfts: 3,
+    },
+    {
+        name: "Serenity Villa",
+        propertyTokens: 50000000,
+        governanceNfts: 0,
     }
-};
+];
+
 
 const treasury = {
     balance: 3000000,
@@ -184,21 +205,41 @@ const DaoPage = () => {
                                 <Card>
                                     <CardHeader>
                                         <CardTitle>Wallet Voting Power</CardTitle>
+                                        <CardDescription>Your voting weight per property.</CardDescription>
                                     </CardHeader>
-                                    <CardContent className="space-y-4">
-                                        <div className="flex justify-between items-center text-sm">
-                                            <span className="text-muted-foreground">Property Tokens Held</span>
-                                            <span className="font-bold">{votingPower.propertyTokens.toLocaleString()}</span>
-                                        </div>
-                                        <div className="flex justify-between items-center text-sm">
-                                            <span className="text-muted-foreground">Governance NFTs</span>
-                                            <span className="font-bold">{votingPower.governanceNfts.toLocaleString()}</span>
-                                        </div>
-                                        <hr />
-                                        <div className="flex justify-between items-center font-bold text-base">
-                                            <span>Total Voting Weight</span>
-                                            <span>{votingPower.total.toLocaleString()}</span>
-                                        </div>
+                                    <CardContent>
+                                        <Carousel>
+                                            <CarouselContent>
+                                                {votingPowerByProperty.map((property, index) => {
+                                                    const tokenVotes = property.propertyTokens / 1000000;
+                                                    const totalVotes = tokenVotes + property.governanceNfts;
+                                                    return(
+                                                        <CarouselItem key={index}>
+                                                            <div className="p-1">
+                                                                <h4 className="font-bold text-primary mb-4">{property.name}</h4>
+                                                                <div className="space-y-3">
+                                                                     <div className="flex justify-between items-center text-sm">
+                                                                        <span className="text-muted-foreground">Property Tokens Held</span>
+                                                                        <span className="font-bold">{property.propertyTokens.toLocaleString()}</span>
+                                                                    </div>
+                                                                    <div className="flex justify-between items-center text-sm">
+                                                                        <span className="text-muted-foreground">Governance NFTs</span>
+                                                                        <span className="font-bold">{property.governanceNfts.toLocaleString()}</span>
+                                                                    </div>
+                                                                    <hr />
+                                                                    <div className="flex justify-between items-center font-bold text-base">
+                                                                        <span>Total Voting Weight</span>
+                                                                        <span>{totalVotes.toLocaleString()}</span>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </CarouselItem>
+                                                    )
+                                                })}
+                                            </CarouselContent>
+                                            <CarouselPrevious className="left-2" />
+                                            <CarouselNext className="right-2"/>
+                                        </Carousel>
                                     </CardContent>
                                 </Card>
                                 <Card>
@@ -335,4 +376,6 @@ const DaoPage = () => {
 export default DaoPage;
 
     
+    
+
     
