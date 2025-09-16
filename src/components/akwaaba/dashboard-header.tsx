@@ -12,7 +12,7 @@ import { Wallet } from 'lucide-react';
 const navLinks = [
     { name: 'Dashboard', href: '/dashboard', active: true },
     { name: 'Funding', href: '/funding' },
-    { name: 'DAO', href: '#' },
+    { name: 'DAO', href: '/dao' },
 ];
 
 const DashboardHeader = () => {

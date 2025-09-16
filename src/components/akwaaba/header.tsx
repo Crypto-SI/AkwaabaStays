@@ -56,7 +56,7 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
                 <Link href="/dashboard">Dashboard</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="#">DAO</Link>
+                <Link href="/dao">DAO</Link>
               </DropdownMenuItem>
                <DropdownMenuItem asChild>
                 <Link href="/">Landing Page</Link>
