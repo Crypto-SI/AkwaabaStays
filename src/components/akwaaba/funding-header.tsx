@@ -11,7 +11,7 @@ import { Wallet } from 'lucide-react';
 
 const navLinks = [
     { name: 'Funding', href: '/funding', active: true },
-    { name: 'Dashboard', href: '#' },
+    { name: 'Dashboard', href: '/dashboard' },
     { name: 'DAO', href: '#' },
 ];
 
