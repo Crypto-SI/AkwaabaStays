@@ -5,6 +5,7 @@ import Header from './header';
 import Hero from './hero';
 import ProblemOpportunity from './problem-opportunity';
 import HowItWorks from './how-it-works';
+import FundingPhase from './funding-phase';
 import TokensUtility from './tokens-utility';
 import LegalCompliance from './legal-compliance';
 import Properties from './properties';
@@ -44,6 +45,7 @@ export default function HomePage() {
         />
         <ProblemOpportunity />
         <HowItWorks />
+        <FundingPhase />
         <TokensUtility />
         <Properties />
         <ImpactOps />
