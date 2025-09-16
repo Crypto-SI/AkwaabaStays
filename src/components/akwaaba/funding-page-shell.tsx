@@ -1,6 +1,7 @@
+
 "use client";
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -10,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import FundingHeader from './funding-header';
 import Footer from './footer';
+import { Label } from '../ui/label';
 
 const stats = [
     { label: "Total Value Locked", value: "$12.5M" },
@@ -18,7 +20,7 @@ const stats = [
 ];
 
 const fundingDistribution = [
-    { label: "Token Distribution", value: "10,000 Tokens" },
+    { label: "Token Distribution", value: "1,000,000,000 Tokens" },
     { label: "Funding Goal", value: "$1,000,000" },
     { label: "Funding Period", value: "30 Days" },
     { label: "Minimum Investment", value: "$100 (1 Token)" }
@@ -26,7 +28,9 @@ const fundingDistribution = [
 
 const FundingPage = () => {
     const { toast } = useToast();
-    const [quantity, setQuantity] = useState(10);
+    const [quantity, setQuantity] = useState<number | string>(1);
+    const [usdAmount, setUsdAmount] = useState<number | string>(100);
+
     const tokenPrice = 100;
 
     const eligibilityImage = PlaceHolderImages.find(p => p.id === 'funding-eligibility-coin');
@@ -34,19 +38,49 @@ const FundingPage = () => {
     const legalImage = PlaceHolderImages.find(p => p.id === 'funding-legal');
 
     const handleQuantityChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const value = parseInt(e.target.value, 10);
-        if (value >= 1) {
-            setQuantity(value);
-        } else if (e.target.value === "") {
-            setQuantity(1);
+        const value = e.target.value;
+        if (value === "") {
+            setQuantity("");
+            setUsdAmount("");
+        } else {
+            const numValue = parseInt(value, 10);
+            if (!isNaN(numValue) && numValue >= 0) {
+                setQuantity(numValue);
+                setUsdAmount(numValue * tokenPrice);
+            }
         }
     };
     
+    const handleUsdAmountChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const value = e.target.value;
+        if (value === "") {
+            setQuantity("");
+            setUsdAmount("");
+        } else {
+            const numValue = parseInt(value, 10);
+            if (!isNaN(numValue) && numValue >= 0) {
+                setUsdAmount(numValue);
+                setQuantity(Math.floor(numValue / tokenPrice));
+            }
+        }
+    };
+
+    const totalCost = useMemo(() => {
+        const numQuantity = Number(quantity);
+        if (!isNaN(numQuantity) && numQuantity > 0) {
+            return numQuantity * tokenPrice;
+        }
+        return 0;
+    }, [quantity, tokenPrice]);
+    
     const handleBuy = () => {
-        toast({
-            title: 'Purchase processing...',
-            description: `You are about to purchase ${quantity} tokens for $${(quantity * tokenPrice).toLocaleString()}. This feature is a prototype.`,
-        })
+        const numQuantity = Number(quantity);
+        if (numQuantity > 0) {
+            toast({
+                title: 'Purchase processing...',
+                description: `You are about to purchase ${numQuantity} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
+            })
+        }
     }
 
     return (
@@ -74,7 +108,7 @@ const FundingPage = () => {
                             </Button>
                         </div>
                         <div className="relative h-64 md:h-full">
-                           {eligibilityImage && <Image src={eligibilityImage.imageUrl} alt={eligibilityImage.description} layout="fill" objectFit="cover" data-ai-hint={eligibilityImage.imageHint} />}
+                           {eligibilityImage && <Image src={eligibilityImage.imageUrl} alt={eligibilityImage.description} fill objectFit="cover" data-ai-hint={eligibilityImage.imageHint} />}
                         </div>
                     </div>
                 </Card>
@@ -83,23 +117,29 @@ const FundingPage = () => {
                 <Card className="mb-16 overflow-hidden">
                     <div className="grid md:grid-cols-2">
                         <div className="relative h-80 md:h-auto">
-                            {propertyImage && <Image src={propertyImage.imageUrl} alt={propertyImage.description} layout="fill" objectFit="cover" data-ai-hint={propertyImage.imageHint} />}
+                            {propertyImage && <Image src={propertyImage.imageUrl} alt={propertyImage.description} fill objectFit="cover" data-ai-hint={propertyImage.imageHint} />}
                         </div>
                         <div className="p-8 flex flex-col justify-center">
                             <h3 className="text-2xl font-bold text-primary">Aqua Safari Villa Tokens</h3>
                             <p className="mt-2 text-muted-foreground">Each token represents fractional ownership of the property. Invest with smaller amounts and diversify your luxury real estate portfolio.</p>
                             <Separator className="my-6" />
-                            <div className="flex justify-between items-center mb-4">
+                            <div className="flex justify-between items-center mb-6">
                                 <span className="text-muted-foreground">Token Price</span>
                                 <span className="font-bold text-primary">${tokenPrice} / token</span>
                             </div>
-                            <div className="space-y-2 mb-4">
-                                <label htmlFor="quantity" className="text-sm font-medium">Quantity</label>
-                                <Input id="quantity" type="number" value={quantity} onChange={handleQuantityChange} min="1" />
+                            <div className="grid md:grid-cols-2 gap-4 mb-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="quantity">Token Quantity</Label>
+                                    <Input id="quantity" type="number" value={quantity} onChange={handleQuantityChange} min="1" placeholder="1" />
+                                </div>
+                                 <div className="space-y-2">
+                                    <Label htmlFor="usd_amount">USD Amount</Label>
+                                    <Input id="usd_amount" type="number" value={usdAmount} onChange={handleUsdAmountChange} min="100" step="10" placeholder="100" />
+                                </div>
                             </div>
                             <div className="flex justify-between items-center font-bold text-lg mb-6">
                                 <span>Total Cost</span>
-                                <span>${(quantity * tokenPrice).toLocaleString()}</span>
+                                <span>${totalCost.toLocaleString()}</span>
                             </div>
                             <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80" onClick={handleBuy}>Buy Tokens</Button>
                         </div>
@@ -120,7 +160,7 @@ const FundingPage = () => {
 
                 <h2 className="text-3xl font-bold text-primary mb-6">Legal & Compliance</h2>
                  <Card className="relative min-h-[250px] flex items-end p-8 overflow-hidden text-white">
-                    {legalImage && <Image src={legalImage.imageUrl} alt={legalImage.description} layout="fill" objectFit="cover" className="brightness-50" data-ai-hint={legalImage.imageHint} />}
+                    {legalImage && <Image src={legalImage.imageUrl} alt={legalImage.description} fill objectFit="cover" className="brightness-50" data-ai-hint={legalImage.imageHint} />}
                     <div className="relative z-10 max-w-lg">
                         <h3 className="text-2xl font-bold">Disclaimer</h3>
                         <p className="mt-2 text-sm">Investing in real estate involves risks, including the potential loss of investment. This is not financial advice. Please review the full terms and conditions before investing.</p>
@@ -135,3 +175,5 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
+
+    
