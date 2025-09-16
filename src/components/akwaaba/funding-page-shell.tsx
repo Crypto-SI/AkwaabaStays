@@ -139,14 +139,14 @@ const FundingPage = () => {
                         <div className="p-8 md:p-10">
                             <p className="text-sm font-semibold text-accent">ELIGIBILITY CHECK</p>
                             <h3 className="text-2xl font-bold text-primary mt-2">Hold $CHALET to Invest</h3>
-                            <p className="mt-2 text-muted-foreground">You need to hold a minimum of {requiredChaletBalance.toLocaleString()} $CHALET tokens to participate in this funding round. Connect your wallet to check your balance.</p>
+                            <p className="mt-2 text-muted-foreground">You need to hold a minimum of ${requiredChaletBalance.toLocaleString()} $CHALET tokens to participate in this funding round. Connect your wallet to check your balance.</p>
                             <div className={cn(
                                 "mt-4 flex items-center gap-3 rounded-md p-3 text-sm font-medium",
                                 isEligible ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
                             )}>
                                 {isEligible ? <CheckCircle className="h-5 w-5" /> : <XCircle className="h-5 w-5" />}
                                 <span>
-                                    Your Balance: {chaletBalance.toLocaleString()} $CHALET. {isEligible ? "You are eligible." : "You are not eligible."}
+                                    Your Balance: ${chaletBalance.toLocaleString()} $CHALET. {isEligible ? "You are eligible." : "You are not eligible."}
                                 </span>
                             </div>
                             <Button variant="outline" className="mt-4" onClick={() => setConnectWalletOpen(true)}>
@@ -169,9 +169,15 @@ const FundingPage = () => {
                             <h3 className="text-2xl font-bold text-primary">Aqua Safari Villa Tokens</h3>
                             <p className="mt-2 text-muted-foreground">Each token represents fractional ownership of the property. Invest with smaller amounts and diversify your luxury real estate portfolio.</p>
                             <Separator className="my-6" />
-                            <div className="flex justify-between items-center mb-6">
-                                <span className="text-muted-foreground">Token Price</span>
-                                <span className="font-bold text-primary">${tokenPrice} / token</span>
+                             <div className="space-y-3 mb-6">
+                                <div className="flex justify-between items-center">
+                                    <span className="text-muted-foreground">Property Price</span>
+                                    <span className="font-bold text-primary">${fundingGoal.toLocaleString()}</span>
+                                </div>
+                                <div className="flex justify-between items-center">
+                                    <span className="text-muted-foreground">Token Price</span>
+                                    <span className="font-bold text-primary">${tokenPrice} / token</span>
+                                </div>
                             </div>
                             <div className="grid md:grid-cols-2 gap-4 mb-4">
                                 <div className="space-y-2">
@@ -227,3 +233,5 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
+
+    

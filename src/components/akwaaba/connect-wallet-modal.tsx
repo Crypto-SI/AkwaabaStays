@@ -53,7 +53,7 @@ const ConnectWalletModal = () => {
                     type="number"
                     value={chaletBalance}
                     onChange={handleChaletChange}
-                    placeholder="e.g., 1000"
+                    placeholder="e.g., 100"
                 />
             </div>
              <div className="space-y-2">
@@ -76,3 +76,5 @@ const ConnectWalletModal = () => {
 };
 
 export default ConnectWalletModal;
+
+    
