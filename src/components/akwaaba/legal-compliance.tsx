@@ -53,7 +53,7 @@ const LegalCompliance = () => {
                 <h3 className="font-bold text-lg text-primary">Revenue Model:</h3>
                 <ul className="list-disc list-inside">
                     <li>Rental income distributed monthly in USDC to Property Token holders.</li>
-                    <li>Manager fees paid in $CHALET → buy-and-burn mechanism.</li>
+                    <li>Manager fees paid in $CHALET → A percentage is used in a buy-and-burn mechanism.</li>
                 </ul>
             </div>
              <div>
@@ -126,7 +126,7 @@ const LegalCompliance = () => {
             <div className="flex flex-wrap gap-3 pt-4">
                 <Button variant="outline" onClick={() => setModalContent({title: "Term Sheet", children: termSheetContent})}>Term Sheet</Button>
                 <Button variant="outline" onClick={() => setModalContent({title: "Risk Factors", children: riskFactorsContent})}>Risk Factors</Button>
-                <Button variant="outline" onClick={() => setModalContent({title: "Legal & Compliance", children: legalContent})}>Legal Deep Dive</Button>
+                <Button variant="outline" onClick={() => setModalContent({title: "Legal Deep Dive", children: legalContent})}>Legal Deep Dive</Button>
             </div>
           </AlertDescription>
         </Alert>
