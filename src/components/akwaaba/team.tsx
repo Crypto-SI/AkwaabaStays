@@ -4,22 +4,28 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const teamMembers = [
   {
-    name: 'Kofi Anan',
-    role: 'Founder & CEO',
-    bio: '15+ years in real estate development and cross-border finance.',
+    name: 'Breezy Bignose',
+    role: 'Founder & Visionary',
+    bio: 'Pioneering the future of decentralized real estate with flair.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-1'),
   },
   {
-    name: 'Ama Badu',
-    role: 'Head of Operations',
-    bio: 'Luxury hospitality expert with experience managing 5-star resorts.',
+    name: 'Uncle Fancy',
+    role: 'Head of Design',
+    bio: 'Crafting the signature aesthetic of Akwaaba Stays.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-2'),
   },
   {
-    name: 'Yao Mensah',
-    role: 'Blockchain Lead',
-    bio: 'Ex-ConsenSys engineer specializing in tokenization and DeFi protocols.',
+    name: 'Uncle Gordon',
+    role: 'Chief Financial Officer',
+    bio: 'Ensuring financial strategy aligns with our long-term vision.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-3'),
+  },
+  {
+    name: 'Doasyoulike Leonard',
+    role: 'Head of Community',
+    bio: 'Building a vibrant and engaged community of owners and guests.',
+    image: PlaceHolderImages.find(img => img.id === 'team-member-4'),
   },
 ];
 
@@ -40,7 +46,7 @@ const Team = () => {
             A blend of local expertise and global vision.
           </p>
         </div>
-        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {teamMembers.map((member, index) => (
             <Card key={index} className="text-center shadow-lg bg-card">
               <CardHeader>

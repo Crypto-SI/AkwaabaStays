@@ -43,6 +43,12 @@
       "imageHint": "man portrait"
     },
     {
+      "id": "team-member-4",
+      "description": "Headshot of a team member.",
+      "imageUrl": "https://picsum.photos/seed/team4/200/200",
+      "imageHint": "person smiling"
+    },
+    {
       "id": "partner-logo-1",
       "description": "Partner logo placeholder.",
       "imageUrl": "https://picsum.photos/seed/partner1/200/100",
