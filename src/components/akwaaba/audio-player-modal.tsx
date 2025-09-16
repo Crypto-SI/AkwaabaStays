@@ -22,13 +22,18 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
     const audioRef = useRef<HTMLAudioElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isMuted, setIsMuted] = useState(false);
+    const [randomHeights, setRandomHeights] = useState<number[]>([]);
 
     const popupImage = PlaceHolderImages.find(p => p.id === 'audio-popup');
 
     useEffect(() => {
-        if (open && audioRef.current) {
-            audioRef.current.play().catch(e => console.error("Audio play failed", e));
-            setIsPlaying(true);
+        if (open) {
+            if (audioRef.current) {
+                audioRef.current.play().catch(e => console.error("Audio play failed", e));
+                setIsPlaying(true);
+            }
+            // Generate random heights only once when the modal opens
+            setRandomHeights(Array.from({ length: 20 }, () => Math.random() * 80 + 20));
         } else if (!open && audioRef.current) {
             audioRef.current.pause();
             setIsPlaying(false);
@@ -70,21 +75,25 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
                 <Image 
                     src={popupImage.imageUrl} 
                     alt={popupImage.description}
-                    layout="fill"
-                    objectFit="cover"
+                    fill
+                    style={{objectFit: 'cover'}}
                     data-ai-hint={popupImage.imageHint}
                 />
             )}
             <div className="absolute inset-0 bg-black/50" />
             <div className="absolute inset-0 flex items-center justify-center p-4">
                 <div className="w-full h-24 flex items-center justify-center gap-2">
-                    {[...Array(20)].map((_, i) => (
+                    {randomHeights.map((height, i) => (
                         <div
                             key={i}
                             className="w-1 bg-accent/50 rounded-full"
                             style={{
-                                height: isPlaying ? `${Math.random() * 80 + 20}%` : '20%',
-                                animation: isPlaying ? `sound-wave 1.${i % 5}s ease-in-out infinite alternate` : 'none',
+                                height: isPlaying ? `${height}%` : '20%',
+                                animationName: isPlaying ? 'sound-wave' : 'none',
+                                animationDuration: `1.${i % 5}s`,
+                                animationTimingFunction: 'ease-in-out',
+                                animationIterationCount: 'infinite',
+                                animationDirection: 'alternate',
                                 animationDelay: `${i * 0.1}s`
                             }}
                         />
