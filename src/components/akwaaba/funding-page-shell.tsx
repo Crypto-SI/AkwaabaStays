@@ -88,6 +88,8 @@ const FundingPage = () => {
     }, [usdAmount]);
     
     const handleBuy = () => {
+        const numQuantity = Number(String(quantity).replace(/,/g, ''));
+        
         if (!isEligible) {
             toast({
                 title: 'Eligibility Check Failed',
@@ -97,7 +99,15 @@ const FundingPage = () => {
             return;
         }
 
-        const numQuantity = Number(String(quantity).replace(/,/g, ''));
+        if (numQuantity > chaletBalance) {
+            toast({
+                title: 'Insufficient $CHALET Balance',
+                description: `To purchase ${numQuantity.toLocaleString()} property tokens, you must hold an equal amount of $CHALET tokens. Your balance is ${chaletBalance.toLocaleString()}.`,
+                variant: 'destructive'
+            });
+            return;
+        }
+
         if (totalCost >= minInvestment) {
              if (totalCost > usdcBalance) {
                 toast({
@@ -233,5 +243,7 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
+
+    
 
     
