@@ -83,7 +83,10 @@ const archivedProposals = [
 const votingPower = {
     propertyTokens: 150000000,
     governanceNfts: 2,
-    total: 150000002,
+    get total() {
+        const tokenVotes = this.propertyTokens / 1000000;
+        return tokenVotes + this.governanceNfts;
+    }
 };
 
 const treasury = {
@@ -331,4 +334,5 @@ const DaoPage = () => {
 
 export default DaoPage;
 
+    
     
