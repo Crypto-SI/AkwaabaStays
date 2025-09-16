@@ -8,6 +8,7 @@ import ProblemOpportunity from './problem-opportunity';
 import HowItWorks from './how-it-works';
 import FundingPhase from './funding-phase';
 import TokensUtility from './tokens-utility';
+import SmartContracts from './smart-contracts';
 import LegalCompliance from './legal-compliance';
 import Properties from './properties';
 import ImpactOps from './impact-ops';
@@ -50,6 +51,7 @@ export default function HomePage() {
         <HowItWorks />
         <FundingPhase />
         <TokensUtility onPlayAudio={() => setAudioModalOpen(true)} />
+        <SmartContracts />
         <Properties />
         <ImpactOps />
         <Roadmap />
