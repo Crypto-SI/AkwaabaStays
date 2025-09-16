@@ -125,6 +125,12 @@
       "description": "A person signing a legal document.",
       "imageUrl": "https://picsum.photos/seed/legal-doc/1200/400",
       "imageHint": "signing document"
+    },
+    {
+      "id": "audio-popup",
+      "description": "Abstract visual for audio player",
+      "imageUrl": "https://picsum.photos/seed/audio-popup/600/400",
+      "imageHint": "abstract tech"
     }
   ]
 }

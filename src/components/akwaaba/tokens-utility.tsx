@@ -1,8 +1,13 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Layers, KeyRound, Flame } from 'lucide-react';
+import { Layers, KeyRound, Flame, PlayCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
-const TokensUtility = () => {
+interface TokensUtilityProps {
+  onPlayAudio: () => void;
+}
+
+const TokensUtility: React.FC<TokensUtilityProps> = ({ onPlayAudio }) => {
   return (
     <section className="py-16 md:py-24 bg-background animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
@@ -11,8 +16,12 @@ const TokensUtility = () => {
           <p className="mt-4 text-lg text-muted-foreground">
             A multi-token ecosystem for ownership, governance, and value accrual.
           </p>
+          <Button variant="link" onClick={onPlayAudio} className="mt-4 text-accent">
+            <PlayCircle className="mr-2 h-5 w-5" />
+            Listen to the Three-Token Strategy
+          </Button>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-1 lg:grid-cols-3">
+        <div className="mt-8 grid gap-8 md:grid-cols-1 lg:grid-cols-3">
           <Card className="bg-card shadow-lg lg:col-span-1">
             <CardHeader>
               <div className="flex items-center justify-between">

@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useState } from 'react';
@@ -19,10 +20,12 @@ import Footer from './footer';
 import ComplianceBanner from './compliance-banner';
 import LitepaperModal from './litepaper-modal';
 import WaitlistSuccessModal from './waitlist-success-modal';
+import AudioPlayerModal from './audio-player-modal';
 
 export default function HomePage() {
   const [litepaperModalOpen, setLitepaperModalOpen] = useState(false);
   const [successModalOpen, setSuccessModalOpen] = useState(false);
+  const [audioModalOpen, setAudioModalOpen] = useState(false);
 
   const handleWaitlistSubmit = () => {
     setSuccessModalOpen(true);
@@ -46,7 +49,7 @@ export default function HomePage() {
         <ProblemOpportunity />
         <HowItWorks />
         <FundingPhase />
-        <TokensUtility />
+        <TokensUtility onPlayAudio={() => setAudioModalOpen(true)} />
         <Properties />
         <ImpactOps />
         <Roadmap />
@@ -60,6 +63,7 @@ export default function HomePage() {
       <ComplianceBanner />
       <LitepaperModal open={litepaperModalOpen} onOpenChange={setLitepaperModalOpen} />
       <WaitlistSuccessModal open={successModalOpen} onOpenChange={setSuccessModalOpen} />
+      <AudioPlayerModal open={audioModalOpen} onOpenChange={setAudioModalOpen} />
     </div>
   );
 }
