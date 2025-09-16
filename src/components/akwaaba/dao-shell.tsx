@@ -11,21 +11,21 @@ import { Badge } from '../ui/badge';
 import DaoTreasuryChart from './dao-treasury-chart';
 import DaoTreasuryPieChart from './dao-treasury-pie-chart';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CheckCircle, XCircle } from 'lucide-react';
 import UsdcTokenIcon from './icons/usdc-token-icon';
 import EthTokenIcon from './icons/eth-token-icon';
 import ChaletTokenIcon from './icons/chalet-token-icon';
 
 const proposals = [
     {
-        id: 'ASIP-001',
-        title: 'Approve Budget for Property Enhancement',
-        description: "Enhance the guest experience at the 'Serenity Villa' by upgrading the pool area and adding a new outdoor kitchen. This proposal seeks approval for a budget of $50,000.",
-        status: 'Quorum Met',
-        statusVariant: 'secondary',
-        progress: 75,
-        progressLabel: '75% For',
-        timeRemaining: 'Voting ends in 7 days',
+        id: 'ASIP-003',
+        title: 'Acquire New Property: Ada Riverside Escape',
+        description: 'Proposal to acquire a new 2-bedroom riverside property in Ada, Ghana for a total cost of $350,000. This property is projected to yield 15-20% annually.',
+        status: 'Voting',
+        statusVariant: 'default',
+        progress: 25,
+        progressLabel: '25% For',
+        timeRemaining: 'Voting ends in 21 days',
     },
     {
         id: 'ASIP-002',
@@ -37,7 +37,48 @@ const proposals = [
         progressLabel: '40% For',
         timeRemaining: 'Voting ends in 14 days',
     },
+    {
+        id: 'ASIP-001',
+        title: 'Approve Budget for Property Enhancement',
+        description: "Enhance the guest experience at the 'Serenity Villa' by upgrading the pool area and adding a new outdoor kitchen. This proposal seeks approval for a budget of $50,000.",
+        status: 'Quorum Met',
+        statusVariant: 'secondary',
+        progress: 75,
+        progressLabel: '75% For',
+        timeRemaining: 'Voting ends in 7 days',
+    },
 ];
+
+const archivedProposals = [
+    {
+        id: 'ASIP-000',
+        title: 'Appoint "Ghana Luxury Stays" as Property Manager for Cape Coast Chalet',
+        outcome: 'Passed',
+        outcomeVariant: 'green',
+        for: '8.2M',
+        against: '1.1M',
+        date: '2024-06-15',
+    },
+    {
+        id: 'ASIP-00-alpha',
+        title: 'Ratify Q2 2024 Operations Budget',
+        outcome: 'Passed',
+        outcomeVariant: 'green',
+        for: '9.8M',
+        against: '200K',
+        date: '2024-06-01',
+    },
+    {
+        id: 'ASIP-00-beta',
+        title: 'Explore acquisition of a non-core asset (commercial space)',
+        outcome: 'Failed',
+        outcomeVariant: 'red',
+        for: '2.5M',
+        against: '6.5M',
+        date: '2024-05-20',
+    },
+];
+
 
 const votingPower = {
     propertyTokens: 15,
@@ -253,9 +294,32 @@ const DaoPage = () => {
                          </div>
                     </TabsContent>
                     <TabsContent value="archive">
-                        <div className="text-center py-16">
-                            <h3 className="text-xl font-semibold">Archived Proposals</h3>
-                            <p className="text-muted-foreground">Past proposals and voting results will be displayed here.</p>
+                        <div className="max-w-4xl mx-auto">
+                            <h2 className="text-2xl font-bold text-primary mb-8">Archived Proposals</h2>
+                            <div className="space-y-6">
+                                {archivedProposals.map(proposal => (
+                                    <Card key={proposal.id}>
+                                        <CardContent className="p-6">
+                                            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
+                                                <div className="md:col-span-2">
+                                                    <p className="font-bold text-lg">{proposal.id}: {proposal.title}</p>
+                                                    <p className="text-sm text-muted-foreground">Closed on {proposal.date}</p>
+                                                </div>
+                                                <div>
+                                                    <Badge variant={proposal.outcomeVariant === 'green' ? 'secondary' : 'destructive'}
+                                                        className={proposal.outcomeVariant === 'green' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}>
+                                                        {proposal.outcome}
+                                                    </Badge>
+                                                </div>
+                                                <div className="text-sm">
+                                                    <p className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-green-600" /> For: {proposal.for}</p>
+                                                    <p className="flex items-center gap-2"><XCircle className="h-4 w-4 text-red-600" /> Against: {proposal.against}</p>
+                                                </div>
+                                            </div>
+                                        </CardContent>
+                                    </Card>
+                                ))}
+                            </div>
                         </div>
                     </TabsContent>
                 </Tabs>
