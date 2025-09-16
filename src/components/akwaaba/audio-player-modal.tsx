@@ -9,7 +9,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '../ui/button';
 import { Play, Pause, Rewind, FastForward, Volume2, VolumeX } from 'lucide-react';
 
@@ -24,21 +23,20 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
     const [isMuted, setIsMuted] = useState(false);
     const [randomHeights, setRandomHeights] = useState<number[]>([]);
 
-    const popupImage = PlaceHolderImages.find(p => p.id === 'audio-popup');
-
     useEffect(() => {
         if (open) {
             if (audioRef.current) {
                 audioRef.current.play().catch(e => console.error("Audio play failed", e));
                 setIsPlaying(true);
             }
-            // Generate random heights only once when the modal opens
-            setRandomHeights(Array.from({ length: 20 }, () => Math.random() * 80 + 20));
+            if (randomHeights.length === 0) {
+              setRandomHeights(Array.from({ length: 20 }, () => Math.random() * 80 + 20));
+            }
         } else if (!open && audioRef.current) {
             audioRef.current.pause();
             setIsPlaying(false);
         }
-    }, [open]);
+    }, [open, randomHeights.length]);
 
     const togglePlay = () => {
         if (audioRef.current) {
@@ -71,15 +69,12 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
           <DialogTitle className="text-2xl font-headline text-background">Tokenomics Explained</DialogTitle>
         </DialogHeader>
         <div className="relative aspect-video w-full rounded-lg overflow-hidden">
-            {popupImage && (
-                <Image 
-                    src={popupImage.imageUrl} 
-                    alt={popupImage.description}
-                    fill
-                    style={{objectFit: 'cover'}}
-                    data-ai-hint={popupImage.imageHint}
-                />
-            )}
+            <Image 
+                src="/akwaabaaudio.png" 
+                alt="Akwaaba Stays Audio Visual"
+                fill
+                style={{objectFit: 'cover'}}
+            />
             <div className="absolute inset-0 bg-black/50" />
             <div className="absolute inset-0 flex items-center justify-center p-4">
                 <div className="w-full h-24 flex items-center justify-center gap-2">
@@ -89,12 +84,7 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
                             className="w-1 bg-accent/50 rounded-full"
                             style={{
                                 height: isPlaying ? `${height}%` : '20%',
-                                animationName: isPlaying ? 'sound-wave' : 'none',
-                                animationDuration: `1.${i % 5}s`,
-                                animationTimingFunction: 'ease-in-out',
-                                animationIterationCount: 'infinite',
-                                animationDirection: 'alternate',
-                                animationDelay: `${i * 0.1}s`
+                                animation: isPlaying ? `sound-wave 1.${i % 5}s ease-in-out infinite alternate ${i * 0.1}s` : 'none',
                             }}
                         />
                     ))}
