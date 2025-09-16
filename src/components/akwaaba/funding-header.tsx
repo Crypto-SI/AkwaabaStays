@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { WalletContext } from '@/components/akwaaba/wallet-provider';
+import { Wallet } from 'lucide-react';
 
 const navLinks = [
     { name: 'Properties', href: '#' },
@@ -16,7 +17,7 @@ const navLinks = [
 ];
 
 const FundingHeader = () => {
-    const { setConnectWalletOpen } = useContext(WalletContext);
+    const { setConnectWalletOpen, chaletBalance, usdcBalance } = useContext(WalletContext);
 
   return (
     <header className="sticky top-0 z-50 w-full bg-background/80 backdrop-blur-sm">
@@ -33,12 +34,23 @@ const FundingHeader = () => {
             ))}
         </nav>
         <div className="flex items-center gap-4">
-            <Link href="/" passHref>
-                <Button variant="outline">Home</Button>
-            </Link>
-            <Button onClick={() => setConnectWalletOpen(true)} className="bg-primary text-primary-foreground hover:bg-primary/90">
-                Connect Wallet
+            <div className="hidden sm:flex items-center gap-4 border-r pr-4 mr-2">
+                 <div className="text-right">
+                    <div className="text-xs text-muted-foreground">$CHALET</div>
+                    <div className="font-bold text-sm text-primary">{chaletBalance.toLocaleString()}</div>
+                </div>
+                <div className="text-right">
+                    <div className="text-xs text-muted-foreground">USDC</div>
+                    <div className="font-bold text-sm text-primary">${usdcBalance.toLocaleString()}</div>
+                </div>
+            </div>
+            <Button variant="outline" onClick={() => setConnectWalletOpen(true)}>
+                <Wallet className="mr-2 h-4 w-4" />
+                Manage Wallet
             </Button>
+            <Link href="/" passHref>
+                <Button variant="ghost">Home</Button>
+            </Link>
         </div>
       </div>
     </header>
