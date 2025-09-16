@@ -227,6 +227,7 @@ const FundingPage = () => {
                         <Progress value={fundingProgress} className="w-full" />
                         <div className="flex justify-between items-center font-medium">
                             <span className="text-primary">{fundingProgress}% Funded</span>
+                            <span className="text-primary">16 Days Left</span>
                             <span className="text-muted-foreground">${fundedAmount.toLocaleString()} / ${fundingGoal.toLocaleString()}</span>
                         </div>
                     </div>
