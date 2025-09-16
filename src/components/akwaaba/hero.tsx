@@ -47,10 +47,19 @@ const Hero: React.FC<HeroProps> = ({ onJoinWaitlist, onDownloadLitepaper }) => {
             </Button>
           </div>
           <div className="mt-12">
-            <Button variant="ghost" onClick={() => setVideoOpen(true)} className="text-sand hover:text-white hover:bg-white/10">
-                <PlayCircle className="mr-2 h-5 w-5" />
-                Watch Video
-            </Button>
+            <button onClick={() => setVideoOpen(true)} className="relative group w-48 h-28 rounded-lg overflow-hidden shadow-lg transition-transform transform hover:scale-105">
+                <Image 
+                    src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
+                    alt="Watch video thumbnail"
+                    layout="fill"
+                    objectFit="cover"
+                />
+                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/50 transition-colors"></div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-white">
+                    <PlayCircle className="h-10 w-10 text-white/80 group-hover:text-white transition-colors" />
+                    <span className="text-sm font-semibold mt-1">Watch Video</span>
+                </div>
+            </button>
           </div>
         </div>
       </section>
