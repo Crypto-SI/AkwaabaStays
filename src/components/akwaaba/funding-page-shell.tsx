@@ -15,6 +15,7 @@ import { Label } from '../ui/label';
 import { WalletContext } from '@/components/akwaaba/wallet-provider';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 const stats = [
     { label: "Total Value Locked", value: "$12.5M" },
@@ -197,9 +198,22 @@ const FundingPage = () => {
                                 <span>Total Cost</span>
                                 <span>${totalCost.toLocaleString()}</span>
                             </div>
-                            <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80" onClick={handleBuy} disabled={!isEligible}>
-                                {!isEligible ? 'Ineligible to Buy' : 'Buy Tokens'}
-                            </Button>
+                            <TooltipProvider>
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <div className='w-full'>
+                                            <Button size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/80" onClick={handleBuy} disabled={!isEligible}>
+                                                {!isEligible ? 'Ineligible to Buy' : 'Buy Tokens'}
+                                            </Button>
+                                        </div>
+                                    </TooltipTrigger>
+                                    {!isEligible && (
+                                    <TooltipContent>
+                                        <p>You need at least {requiredChaletBalance} $CHALET to invest.</p>
+                                    </TooltipContent>
+                                    )}
+                                </Tooltip>
+                            </TooltipProvider>
                         </div>
                     </div>
                 </Card>
@@ -233,5 +247,7 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
+
+    
 
     
