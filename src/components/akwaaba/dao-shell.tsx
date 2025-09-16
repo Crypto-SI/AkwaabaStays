@@ -1,6 +1,7 @@
+
 "use client";
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -8,6 +9,12 @@ import DaoHeader from './dao-header';
 import Footer from './footer';
 import { Badge } from '../ui/badge';
 import DaoTreasuryChart from './dao-treasury-chart';
+import DaoTreasuryPieChart from './dao-treasury-pie-chart';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ArrowDownLeft, ArrowUpRight } from 'lucide-react';
+import UsdcTokenIcon from './icons/usdc-token-icon';
+import EthTokenIcon from './icons/eth-token-icon';
+import ChaletTokenIcon from './icons/chalet-token-icon';
 
 const proposals = [
     {
@@ -32,20 +39,53 @@ const proposals = [
     },
 ];
 
+const votingPower = {
+    propertyTokens: 15,
+    governanceNfts: 2,
+    total: 17,
+};
+
+const treasury = {
+    balance: 3000000,
+    assets: [
+        { name: 'USDC', value: 1200000, percentage: 40, icon: UsdcTokenIcon },
+        { name: 'ETH', value: 900000, percentage: 30, icon: EthTokenIcon },
+        { name: '$CHALET', value: 900000, percentage: 30, icon: ChaletTokenIcon },
+    ],
+    feesCollected: 15000,
+    maintenanceReserves: 50000,
+    availableFunds: 200000,
+};
+
+const transactions = [
+    {
+        type: 'in',
+        description: 'Property Sale Proceeds (Aqua Safari Villa)',
+        amount: '+ $50,000.00 USDC',
+        date: '2024-07-28',
+    },
+    {
+        type: 'out',
+        description: 'Q2 Property Management Fees',
+        amount: '- $15,000.00 USDC',
+        date: '2024-07-25',
+    },
+    {
+        type: 'in',
+        description: 'DAO Staking Rewards Distribution',
+        amount: '+ $2,500.00 USDC',
+        date: '2024-07-20',
+    },
+    {
+        type: 'out',
+        description: 'Gas Fees for On-Chain Payouts',
+        amount: '- $1,200.00 USDC',
+        date: '2024-07-18',
+    },
+];
+
+
 const DaoPage = () => {
-    const votingPower = {
-        propertyTokens: 15,
-        governanceNfts: 2,
-        total: 17,
-    };
-
-    const treasury = {
-        balance: 250000,
-        feesCollected: 15000,
-        maintenanceReserves: 50000,
-        availableFunds: 200000,
-    };
-
     return (
         <div className="bg-background text-foreground min-h-screen">
             <DaoHeader />
@@ -122,8 +162,12 @@ const DaoPage = () => {
                                         <CardTitle>Treasury Balance</CardTitle>
                                     </CardHeader>
                                     <CardContent>
-                                        <p className="text-3xl font-bold mb-4">${treasury.balance.toLocaleString()}</p>
+                                        <p className="text-3xl font-bold mb-4">${treasury.availableFunds.toLocaleString()}</p>
                                         <div className="space-y-2 text-sm mb-4">
+                                            <div className="flex justify-between">
+                                                <span className="text-muted-foreground">Total Value</span>
+                                                <span>${treasury.balance.toLocaleString()}</span>
+                                            </div>
                                             <div className="flex justify-between">
                                                 <span className="text-muted-foreground">Fees Collected</span>
                                                 <span>${treasury.feesCollected.toLocaleString()}</span>
@@ -131,10 +175,6 @@ const DaoPage = () => {
                                             <div className="flex justify-between">
                                                 <span className="text-muted-foreground">Maintenance Reserves</span>
                                                 <span>${treasury.maintenanceReserves.toLocaleString()}</span>
-                                            </div>
-                                            <div className="flex justify-between font-bold">
-                                                <span>Available Funds</span>
-                                                <span>${treasury.availableFunds.toLocaleString()}</span>
                                             </div>
                                         </div>
                                         <div className="h-24">
@@ -146,10 +186,71 @@ const DaoPage = () => {
                         </div>
                     </TabsContent>
                     <TabsContent value="treasury">
-                         <div className="text-center py-16">
-                            <h3 className="text-xl font-semibold">Treasury Details</h3>
-                            <p className="text-muted-foreground">Detailed treasury information will be available here.</p>
-                        </div>
+                         <div className="grid lg:grid-cols-3 gap-8">
+                            <div className="lg:col-span-2">
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle>Recent Transactions</CardTitle>
+                                        <CardDescription>A log of the most recent treasury activities.</CardDescription>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <Table>
+                                            <TableHeader>
+                                                <TableRow>
+                                                    <TableHead>Description</TableHead>
+                                                    <TableHead className="text-right">Amount</TableHead>
+                                                    <TableHead>Date</TableHead>
+                                                </TableRow>
+                                            </TableHeader>
+                                            <TableBody>
+                                                {transactions.map((tx, index) => (
+                                                    <TableRow key={index}>
+                                                        <TableCell>
+                                                            <div className="flex items-center gap-3">
+                                                                <div className={`rounded-full p-1.5 ${tx.type === 'in' ? 'bg-green-100' : 'bg-red-100'}`}>
+                                                                    {tx.type === 'in' ? <ArrowDownLeft className="h-4 w-4 text-green-600" /> : <ArrowUpRight className="h-4 w-4 text-red-600" />}
+                                                                </div>
+                                                                <span className="font-medium">{tx.description}</span>
+                                                            </div>
+                                                        </TableCell>
+                                                        <TableCell className={`text-right font-mono ${tx.type === 'in' ? 'text-green-600' : 'text-red-600'}`}>{tx.amount}</TableCell>
+                                                        <TableCell className="text-muted-foreground">{tx.date}</TableCell>
+                                                    </TableRow>
+                                                ))}
+                                            </TableBody>
+                                        </Table>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                             <div className="space-y-8">
+                                <Card>
+                                    <CardHeader>
+                                        <CardTitle>Treasury Holdings</CardTitle>
+                                        <CardDescription>Total Value: ${treasury.balance.toLocaleString()}</CardDescription>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <div className="h-48 mb-6">
+                                            <DaoTreasuryPieChart data={treasury.assets} />
+                                        </div>
+                                        <div className="space-y-4">
+                                            {treasury.assets.map(asset => {
+                                                const Icon = asset.icon;
+                                                return (
+                                                    <div key={asset.name} className="flex items-center">
+                                                        <Icon className="h-6 w-6 mr-3" />
+                                                        <div className="flex-1">
+                                                            <div className="font-bold">{asset.name}</div>
+                                                            <div className="text-sm text-muted-foreground">${asset.value.toLocaleString()}</div>
+                                                        </div>
+                                                        <div className="font-bold">{asset.percentage}%</div>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                         </div>
                     </TabsContent>
                     <TabsContent value="archive">
                         <div className="text-center py-16">
