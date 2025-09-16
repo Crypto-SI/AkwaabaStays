@@ -29,7 +29,7 @@ const SocialProof = () => {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
           {pressLogos.map((logo, index) => logo ? (
             <div key={index} className="relative h-10 w-36 opacity-70 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
-              <Image src={logo.imageUrl} alt={logo.description} layout="fill" objectFit="contain" data-ai-hint={logo.imageHint} />
+              <Image src={logo.imageUrl} alt={logo.description} fill className="object-contain" data-ai-hint={logo.imageHint} />
             </div>
           ) : null)}
         </div>

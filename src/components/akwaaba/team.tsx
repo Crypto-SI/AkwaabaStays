@@ -77,7 +77,7 @@ const Team = () => {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
                 {partners.map((logo, index) => logo ? (
                     <div key={index} className="relative h-12 w-32 opacity-60 grayscale hover:opacity-100 hover:grayscale-0 transition-all">
-                        <Image src={logo.imageUrl} alt={logo.description} layout="fill" objectFit="contain" data-ai-hint={logo.imageHint} />
+                        <Image src={logo.imageUrl} alt={logo.description} fill className="object-contain" data-ai-hint={logo.imageHint} />
                     </div>
                 ): null)}
             </div>
