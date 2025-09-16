@@ -25,7 +25,6 @@ const stats = [
 const tokenPrice = 0.00035;
 const fundingGoal = 350000;
 const totalTokens = 1000000000;
-const minInvestment = 100;
 const requiredChaletBalance = 100;
 
 
@@ -33,13 +32,12 @@ const fundingDistribution = [
     { label: "Token Distribution", value: `${totalTokens.toLocaleString()} Tokens` },
     { label: "Funding Goal", value: `$${fundingGoal.toLocaleString()}` },
     { label: "Funding Period", value: "30 Days" },
-    { label: "Minimum Investment", value: `$${minInvestment}` }
 ];
 
 const FundingPage = () => {
     const { toast } = useToast();
-    const [quantity, setQuantity] = useState<number | string>((minInvestment / tokenPrice).toLocaleString());
-    const [usdAmount, setUsdAmount] = useState<number | string>(minInvestment);
+    const [quantity, setQuantity] = useState<number | string>("");
+    const [usdAmount, setUsdAmount] = useState<number | string>("");
     const { chaletBalance, usdcBalance, setConnectWalletOpen } = useContext(WalletContext);
 
 
@@ -108,26 +106,18 @@ const FundingPage = () => {
             return;
         }
 
-        if (totalCost >= minInvestment) {
-             if (totalCost > usdcBalance) {
-                toast({
-                    title: 'Insufficient USDC Balance',
-                    description: `Your wallet has $${usdcBalance.toLocaleString()} USDC, but the cost is $${totalCost.toLocaleString()}.`,
-                    variant: 'destructive'
-                });
-                return;
-            }
+        if (totalCost > usdcBalance) {
             toast({
-                title: 'Purchase processing...',
-                description: `You are about to purchase ${numQuantity.toLocaleString()} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
-            })
-        } else {
-             toast({
-                title: 'Investment too low',
-                description: `The minimum investment is $${minInvestment}.`,
+                title: 'Insufficient USDC Balance',
+                description: `Your wallet has $${usdcBalance.toLocaleString()} USDC, but the cost is $${totalCost.toLocaleString()}.`,
                 variant: 'destructive'
-            })
+            });
+            return;
         }
+        toast({
+            title: 'Purchase processing...',
+            description: `You are about to purchase ${numQuantity.toLocaleString()} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
+        })
     }
 
     return (
@@ -192,11 +182,11 @@ const FundingPage = () => {
                             <div className="grid md:grid-cols-2 gap-4 mb-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="quantity">Token Quantity</Label>
-                                    <Input id="quantity" type="text" value={quantity} onChange={handleQuantityChange} min="1" placeholder="285,714" />
+                                    <Input id="quantity" type="text" value={quantity} onChange={handleQuantityChange} min="1" placeholder="e.g. 100,000" />
                                 </div>
                                  <div className="space-y-2">
                                     <Label htmlFor="usd_amount">USD Amount</Label>
-                                    <Input id="usd_amount" type="number" value={usdAmount} onChange={handleUsdAmountChange} min={minInvestment} step="10" placeholder="100" />
+                                    <Input id="usd_amount" type="number" value={usdAmount} onChange={handleUsdAmountChange} step="10" placeholder="e.g. 35" />
                                 </div>
                             </div>
                             <div className="flex justify-between items-center text-sm text-muted-foreground mb-4">
@@ -243,7 +233,5 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
-
-    
 
     
