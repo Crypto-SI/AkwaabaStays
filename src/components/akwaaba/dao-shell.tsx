@@ -208,7 +208,12 @@ const DaoPage = () => {
                                         <CardDescription>Your voting weight per property.</CardDescription>
                                     </CardHeader>
                                     <CardContent>
-                                        <Carousel>
+                                        <Carousel
+                                            opts={{
+                                                align: "start",
+                                            }}
+                                            className="w-full max-w-sm"
+                                        >
                                             <CarouselContent>
                                                 {votingPowerByProperty.map((property, index) => {
                                                     const tokenVotes = property.propertyTokens / 1000000;
@@ -237,8 +242,8 @@ const DaoPage = () => {
                                                     )
                                                 })}
                                             </CarouselContent>
-                                            <CarouselPrevious className="left-2" />
-                                            <CarouselNext className="right-2"/>
+                                            <CarouselPrevious className="absolute -left-12 top-1/2 -translate-y-1/2 h-10 w-10 bg-primary text-primary-foreground hover:bg-primary/90" />
+                                            <CarouselNext className="absolute -right-12 top-1/2 -translate-y-1/2 h-10 w-10 bg-primary text-primary-foreground hover:bg-primary/90" />
                                         </Carousel>
                                     </CardContent>
                                 </Card>
@@ -374,8 +379,3 @@ const DaoPage = () => {
 };
 
 export default DaoPage;
-
-    
-    
-
-    
