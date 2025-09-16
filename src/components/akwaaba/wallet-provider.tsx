@@ -14,7 +14,7 @@ interface WalletContextType {
 }
 
 export const WalletContext = createContext<WalletContextType>({
-  chaletBalance: 0,
+  chaletBalance: 250000,
   setChaletBalance: () => {},
   usdcBalance: 5000,
   setUsdcBalance: () => {},
@@ -23,7 +23,7 @@ export const WalletContext = createContext<WalletContextType>({
 });
 
 export const WalletProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [chaletBalance, setChaletBalance] = useState(0);
+  const [chaletBalance, setChaletBalance] = useState(250000);
   const [usdcBalance, setUsdcBalance] = useState(5000);
   const [connectWalletOpen, setConnectWalletOpen] = useState(false);
 
