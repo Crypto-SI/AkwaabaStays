@@ -4,6 +4,7 @@ import React from 'react';
 import Logo from './logo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 interface HeaderProps {
   onJoinWaitlist: () => void;
@@ -29,6 +30,9 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         <Logo />
         <div className="flex items-center gap-2">
+          <Button variant="outline" asChild>
+            <Link href="/prototype">Prototype</Link>
+          </Button>
           <Button variant="outline" onClick={onDownloadLitepaper} className="hidden sm:flex border-accent text-accent hover:bg-accent/10 hover:text-accent">
             Litepaper
           </Button>
