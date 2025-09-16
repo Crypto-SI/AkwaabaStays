@@ -116,9 +116,9 @@
     },
     {
       "id": "funding-property",
-      "description": "A beautiful modern chalet for the funding page.",
-      "imageUrl": "https://picsum.photos/seed/funding-chalet/800/600",
-      "imageHint": "modern chalet"
+      "description": "A beautiful modern chalet in Africa for the funding page.",
+      "imageUrl": "https://picsum.photos/seed/funding-chalet-africa/800/600",
+      "imageHint": "african chalet"
     },
     {
       "id": "funding-legal",
