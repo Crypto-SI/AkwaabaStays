@@ -19,7 +19,7 @@ const teamMembers = [
   {
     name: 'Uncle Gordon',
     role: 'Chief Financial Officer',
-    bio: 'Ensuring financial strategy aligns with our long-term vision.',
+    bio: 'A serial entrepreneur and former owner of 11 telecoms.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-3'),
   },
   {
