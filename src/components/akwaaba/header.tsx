@@ -5,6 +5,13 @@ import Logo from './logo';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { ChevronDown } from 'lucide-react';
 
 interface HeaderProps {
   onJoinWaitlist: () => void;
@@ -33,9 +40,28 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
           <Button variant="outline" asChild>
             <Link href="/funding">Funding</Link>
           </Button>
-          <Button variant="outline" asChild>
-            <Link href="/prototype">Prototype</Link>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline">
+                Prototype
+                <ChevronDown className="ml-2 h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem asChild>
+                <Link href="/funding">Funding</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="#">Dashboard</Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="#">DAO</Link>
+              </DropdownMenuItem>
+               <DropdownMenuItem asChild>
+                <Link href="/">Landing Page</Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button variant="outline" onClick={onDownloadLitepaper} className="hidden sm:flex border-accent text-accent hover:bg-accent/10 hover:text-accent">
             Litepaper
           </Button>
