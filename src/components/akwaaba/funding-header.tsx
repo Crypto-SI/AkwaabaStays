@@ -10,10 +10,9 @@ import { WalletContext } from '@/components/akwaaba/wallet-provider';
 import { Wallet } from 'lucide-react';
 
 const navLinks = [
-    { name: 'Properties', href: '#' },
     { name: 'Funding', href: '/funding', active: true },
-    { name: 'Portfolio', href: '#' },
-    { name: 'Rewards', href: '#' },
+    { name: 'Dashboard', href: '#' },
+    { name: 'DAO', href: '#' },
 ];
 
 const FundingHeader = () => {
