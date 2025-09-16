@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
@@ -11,8 +12,8 @@ const teamMembers = [
   },
   {
     name: 'Uncle Fancy',
-    role: 'Head of Design',
-    bio: 'Crafting the signature aesthetic of Akwaaba Stays.',
+    role: 'CEO',
+    bio: 'A serial entrepreneur, Former owner of Sandbox',
     image: PlaceHolderImages.find(img => img.id === 'team-member-2'),
   },
   {
