@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import React, { useState, useMemo, useCallback } from 'react';
@@ -33,7 +34,7 @@ const fundingDistribution = [
 
 const FundingPage = () => {
     const { toast } = useToast();
-    const [quantity, setQuantity] = useState<number | string>(minInvestment / tokenPrice);
+    const [quantity, setQuantity] = useState<number | string>((minInvestment / tokenPrice).toLocaleString());
     const [usdAmount, setUsdAmount] = useState<number | string>(minInvestment);
 
     const eligibilityImage = PlaceHolderImages.find(p => p.id === 'funding-eligibility-coin');
@@ -42,15 +43,16 @@ const FundingPage = () => {
 
     const handleQuantityChange = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
+        const numericValue = parseFloat(value.replace(/,/g, ''));
+    
         if (value === "") {
             setQuantity("");
             setUsdAmount("");
-        } else {
-            const numValue = parseFloat(value);
-            if (!isNaN(numValue) && numValue >= 0) {
-                setQuantity(value);
-                setUsdAmount(parseFloat((numValue * tokenPrice).toPrecision(10)));
-            }
+        } else if (!isNaN(numericValue) && numericValue >= 0) {
+            setQuantity(numericValue.toLocaleString());
+            setUsdAmount(parseFloat((numericValue * tokenPrice).toPrecision(10)));
+        } else if (value === "" || value.endsWith(',')) {
+            setQuantity(value);
         }
     }, []);
     
@@ -63,7 +65,8 @@ const FundingPage = () => {
             const numValue = parseFloat(value);
             if (!isNaN(numValue) && numValue >= 0) {
                 setUsdAmount(value);
-                setQuantity(parseFloat((numValue / tokenPrice).toPrecision(10)));
+                const tokenQuantity = parseFloat((numValue / tokenPrice).toPrecision(10));
+                setQuantity(tokenQuantity.toLocaleString());
             }
         }
     }, []);
@@ -77,11 +80,11 @@ const FundingPage = () => {
     }, [usdAmount]);
     
     const handleBuy = () => {
-        const numQuantity = Number(quantity);
+        const numQuantity = Number(String(quantity).replace(/,/g, ''));
         if (totalCost >= minInvestment) {
             toast({
                 title: 'Purchase processing...',
-                description: `You are about to purchase ${Number(quantity).toLocaleString()} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
+                description: `You are about to purchase ${numQuantity.toLocaleString()} tokens for $${totalCost.toLocaleString()}. This feature is a prototype.`,
             })
         } else {
              toast({
@@ -139,7 +142,7 @@ const FundingPage = () => {
                             <div className="grid md:grid-cols-2 gap-4 mb-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="quantity">Token Quantity</Label>
-                                    <Input id="quantity" type="number" value={quantity} onChange={handleQuantityChange} min="1" placeholder="285714" />
+                                    <Input id="quantity" type="text" value={quantity} onChange={handleQuantityChange} min="1" placeholder="285,714" />
                                 </div>
                                  <div className="space-y-2">
                                     <Label htmlFor="usd_amount">USD Amount</Label>
