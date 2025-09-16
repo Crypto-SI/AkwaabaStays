@@ -5,8 +5,8 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 const teamMembers = [
   {
     name: 'Breezy Bignose',
-    role: 'Founder & Visionary',
-    bio: 'Pioneering the future of decentralized real estate with flair.',
+    role: 'CTO',
+    bio: '13 years in crypto currency and a degree in computer science.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-1'),
   },
   {
