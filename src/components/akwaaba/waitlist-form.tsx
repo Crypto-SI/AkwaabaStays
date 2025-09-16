@@ -135,17 +135,19 @@ const WaitlistForm: React.FC<WaitlistFormProps> = ({ onFormSubmit }) => {
           control={form.control}
           name="sendLitepaper"
           render={({ field }) => (
-            <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-              <FormControl>
-                <Checkbox
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                />
-              </FormControl>
-              <div className="space-y-1 leading-none">
-                <FormLabel>
-                  Yes, send me the litepaper.
-                </FormLabel>
+            <FormItem>
+              <div className="flex flex-row items-start space-x-3 space-y-0">
+                <FormControl>
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                  />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                  <FormLabel>
+                    Yes, send me the litepaper.
+                  </FormLabel>
+                </div>
               </div>
             </FormItem>
           )}
