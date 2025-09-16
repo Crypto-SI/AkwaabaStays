@@ -16,6 +16,7 @@ import { WalletContext } from '@/components/akwaaba/wallet-provider';
 import { cn } from '@/lib/utils';
 import { CheckCircle, XCircle } from 'lucide-react';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Progress } from '@/components/ui/progress';
 
 const stats = [
     { label: "Total Value Locked", value: "$12.5M" },
@@ -27,6 +28,8 @@ const tokenPrice = 0.00035;
 const fundingGoal = 350000;
 const totalTokens = 1000000000;
 const requiredChaletBalance = 100;
+const fundingProgress = 14;
+const fundedAmount = (fundingGoal * fundingProgress) / 100;
 
 
 const fundingDistribution = [
@@ -218,6 +221,17 @@ const FundingPage = () => {
                     </div>
                 </Card>
                 
+                <h2 className="text-3xl font-bold text-primary mb-6">Funding Progress</h2>
+                <Card className="p-8 mb-16">
+                    <div className="space-y-4">
+                        <Progress value={fundingProgress} className="w-full" />
+                        <div className="flex justify-between items-center font-medium">
+                            <span className="text-primary">{fundingProgress}% Funded</span>
+                            <span className="text-muted-foreground">${fundedAmount.toLocaleString()} / ${fundingGoal.toLocaleString()}</span>
+                        </div>
+                    </div>
+                </Card>
+
                 <h2 className="text-3xl font-bold text-primary mb-6">Funding Distribution</h2>
                 <Card className="p-8 mb-16">
                     <ul className="space-y-4">
@@ -247,7 +261,5 @@ const FundingPage = () => {
 };
 
 export default FundingPage;
-
-    
 
     
