@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -52,7 +53,7 @@ const Header: React.FC<HeaderProps> = ({ onJoinWaitlist, onDownloadLitepaper }) 
                 <Link href="/funding">Funding</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="#">Dashboard</Link>
+                <Link href="/dashboard">Dashboard</Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="#">DAO</Link>
