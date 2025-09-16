@@ -1,7 +1,17 @@
+
+"use client";
+
 import Logo from "./logo";
 import { Twitter, Instagram, Linkedin, Send } from "lucide-react";
+import React, { useState, useEffect } from 'react';
 
 const Footer = () => {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   const socialLinks = [
     { icon: Twitter, href: "#" },
     { icon: Instagram, href: "#" },
@@ -57,7 +67,7 @@ const Footer = () => {
           </div>
         </div>
         <div className="mt-8 border-t border-primary-foreground/20 pt-6 text-center text-sm text-primary-foreground/50">
-          <p>&copy; {new Date().getFullYear()} Akwaaba Stays. All rights reserved.</p>
+          <p>&copy; {year} Akwaaba Stays. All rights reserved.</p>
         </div>
       </div>
     </footer>
