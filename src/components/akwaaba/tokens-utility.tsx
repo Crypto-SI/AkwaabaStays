@@ -1,6 +1,6 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Layers, KeyRound } from 'lucide-react';
+import { Layers, KeyRound, Flame } from 'lucide-react';
 
 const TokensUtility = () => {
   return (
@@ -9,46 +9,65 @@ const TokensUtility = () => {
         <div className="text-center max-w-3xl mx-auto">
           <h2 className="text-3xl font-bold text-primary md:text-4xl">Tokens & Utility</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Two assets, two distinct functions. One powerful ecosystem.
+            A multi-token ecosystem for ownership, governance, and value accrual.
           </p>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-2">
-          <Card className="bg-card shadow-lg">
+        <div className="mt-12 grid gap-8 md:grid-cols-1 lg:grid-cols-3">
+          <Card className="bg-card shadow-lg lg:col-span-1">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-3 text-2xl">
                   <Layers className="h-7 w-7 text-accent" />
-                  $CHALET Token
+                  Property Tokens
                 </CardTitle>
                 <Badge variant="outline" className="border-accent text-accent">ERC-20</Badge>
               </div>
               <CardDescription className="pt-2">
-                Your stake in the property portfolio.
+                Your direct stake in an individual property, e.g., $CAPECOAST.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-base">
-                <p>✓ Fractional ownership of the underlying real estate SPV.</p>
-                <p>✓ Monthly revenue share from rental income (paid in USDC).</p>
+                <p>✓ Fractional ownership of a specific property SPV.</p>
+                <p>✓ Receive monthly rental income from that property.</p>
                 <p>✓ Tradable on supported secondary markets for liquidity.</p>
             </CardContent>
           </Card>
-          <Card className="bg-card shadow-lg">
+          <Card className="bg-card shadow-lg lg:col-span-1">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <CardTitle className="flex items-center gap-3 text-2xl">
                   <KeyRound className="h-7 w-7 text-accent" />
-                  NFT Keys
+                  Governance NFTs
                 </CardTitle>
                 <Badge variant="outline" className="border-accent text-accent">ERC-721</Badge>
               </div>
               <CardDescription className="pt-2">
-                Your key to exclusive member benefits.
+                Your key to property management decisions.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3 text-base">
-                <p>✓ Entitles holder to stay rights and booking privileges.</p>
-                <p>✓ Unlocks priority booking windows and exclusive discounts.</p>
-                <p>✓ Access to a community of like-minded investors and travelers.</p>
+                <p>✓ Mintable by holding 100M of a specific Property Token.</p>
+                <p>✓ Vote on property managers and their compensation.</p>
+                <p>✓ Entitles holder to special stay rights and booking perks.</p>
+            </CardContent>
+          </Card>
+           <Card className="bg-card shadow-lg lg:col-span-1">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <CardTitle className="flex items-center gap-3 text-2xl">
+                  <Flame className="h-7 w-7 text-accent" />
+                  $CHALET Token
+                </CardTitle>
+                <Badge variant="outline" className="border-accent text-accent">UTILITY</Badge>
+              </div>
+              <CardDescription className="pt-2">
+                The value accrual token for the entire ecosystem.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-3 text-base">
+                <p>✓ Captures value from across the property portfolio.</p>
+                <p>✓ Managers pay fees to buy & burn $CHALET, reducing supply.</p>
+                <p>✓ Staking rewards and access to future platform features.</p>
             </CardContent>
           </Card>
         </div>
