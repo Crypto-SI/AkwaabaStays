@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Check } from 'lucide-react';
+import Link from 'next/link';
 
 const prototypeSections = [
   {
@@ -21,6 +22,7 @@ const prototypeSections = [
   {
     title: '2. Property Funding Page',
     description: 'e.g., $CAPECOAST',
+    href: '/funding',
     features: [
       'Hero: Chalet photo/render + token badge.',
       'Stats: soft cap, hard cap, progress bar, time left.',
@@ -74,26 +76,34 @@ const PrototypePage = () => {
           </p>
         </div>
         <div className="grid gap-8">
-          {prototypeSections.map((section, index) => (
-            <Card key={index} className="shadow-lg">
-              <CardHeader>
-                <CardTitle className="text-2xl text-primary">{section.title}</CardTitle>
-                {section.description && (
-                  <CardDescription>{section.description}</CardDescription>
-                )}
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-3">
-                  {section.features.map((feature, fIndex) => (
-                    <li key={fIndex} className="flex items-start gap-3">
-                      <Check className="h-5 w-5 text-green-500 mt-1 shrink-0" />
-                      <span className="text-muted-foreground">{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-            </Card>
-          ))}
+          {prototypeSections.map((section, index) => {
+            const card = (
+                <Card key={index} className="shadow-lg hover:shadow-xl transition-shadow">
+                <CardHeader>
+                    <CardTitle className="text-2xl text-primary">{section.title}</CardTitle>
+                    {section.description && (
+                    <CardDescription>{section.description}</CardDescription>
+                    )}
+                </CardHeader>
+                <CardContent>
+                    <ul className="space-y-3">
+                    {section.features.map((feature, fIndex) => (
+                        <li key={fIndex} className="flex items-start gap-3">
+                        <Check className="h-5 w-5 text-green-500 mt-1 shrink-0" />
+                        <span className="text-muted-foreground">{feature}</span>
+                        </li>
+                    ))}
+                    </ul>
+                </CardContent>
+                </Card>
+            );
+
+            if (section.href) {
+                return <Link href={section.href} key={`link-${index}`}>{card}</Link>
+            }
+
+            return card;
+          })}
         </div>
       </div>
     </section>
