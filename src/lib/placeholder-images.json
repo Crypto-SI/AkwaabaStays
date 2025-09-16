@@ -1,3 +1,106 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-background",
+      "description": "A subtle motif of a luxury chalet nestled among palm trees in Ghana.",
+      "imageUrl": "https://picsum.photos/seed/hero-bg/1920/1080",
+      "imageHint": "chalet palm tree"
+    },
+    {
+      "id": "property-cape-coast",
+      "description": "A render of the Cape Coast chalet.",
+      "imageUrl": "https://picsum.photos/seed/cape-coast/600/400",
+      "imageHint": "luxury chalet"
+    },
+    {
+      "id": "property-aburi",
+      "description": "A render of the Aburi chalet.",
+      "imageUrl": "https://picsum.photos/seed/aburi/600/400",
+      "imageHint": "modern villa"
+    },
+    {
+      "id": "property-ada",
+      "description": "A render of the Ada chalet.",
+      "imageUrl": "https://picsum.photos/seed/ada/600/400",
+      "imageHint": "beach house"
+    },
+    {
+      "id": "team-member-1",
+      "description": "Headshot of a team member.",
+      "imageUrl": "https://picsum.photos/seed/team1/200/200",
+      "imageHint": "professional headshot"
+    },
+    {
+      "id": "team-member-2",
+      "description": "Headshot of a team member.",
+      "imageUrl": "https://picsum.photos/seed/team2/200/200",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "team-member-3",
+      "description": "Headshot of a team member.",
+      "imageUrl": "https://picsum.photos/seed/team3/200/200",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "partner-logo-1",
+      "description": "Partner logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/partner1/200/100",
+      "imageHint": "company logo"
+    },
+    {
+      "id": "partner-logo-2",
+      "description": "Partner logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/partner2/200/100",
+      "imageHint": "tech logo"
+    },
+    {
+      "id": "partner-logo-3",
+      "description": "Partner logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/partner3/200/100",
+      "imageHint": "finance logo"
+    },
+    {
+      "id": "partner-logo-4",
+      "description": "Partner logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/partner4/200/100",
+      "imageHint": "real estate logo"
+    },
+    {
+      "id": "press-logo-1",
+      "description": "Press logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/press1/200/100",
+      "imageHint": "media logo"
+    },
+    {
+      "id": "press-logo-2",
+      "description": "Press logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/press2/200/100",
+      "imageHint": "news logo"
+    },
+    {
+      "id": "press-logo-3",
+      "description": "Press logo placeholder.",
+      "imageUrl": "https://picsum.photos/seed/press3/200/100",
+      "imageHint": "magazine logo"
+    },
+    {
+      "id": "trust-badge-1",
+      "description": "Trust badge placeholder.",
+      "imageUrl": "https://picsum.photos/seed/badge1/150/60",
+      "imageHint": "security badge"
+    },
+    {
+      "id": "trust-badge-2",
+      "description": "Trust badge placeholder.",
+      "imageUrl": "https://picsum.photos/seed/badge2/150/60",
+      "imageHint": "verified badge"
+    },
+    {
+      "id": "trust-badge-3",
+      "description": "Trust badge placeholder.",
+      "imageUrl": "https://picsum.photos/seed/badge3/150/60",
+      "imageHint": "compliance badge"
+    }
+  ]
 }
