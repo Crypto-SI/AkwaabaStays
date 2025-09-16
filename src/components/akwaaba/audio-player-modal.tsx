@@ -15,20 +15,22 @@ import { Play, Pause, Rewind, FastForward, Volume2, VolumeX } from 'lucide-react
 interface AudioPlayerModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
+  title: string;
+  audioSrc: string;
+  imageSrc: string;
 }
 
-const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange }) => {
+const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange, title, audioSrc, imageSrc }) => {
     const audioRef = useRef<HTMLAudioElement>(null);
     const [isPlaying, setIsPlaying] = useState(false);
     const [isMuted, setIsMuted] = useState(false);
     const [randomHeights, setRandomHeights] = useState<number[]>([]);
 
-    useEffect(() => {
-        if (open) {
-            if (audioRef.current) {
-                audioRef.current.play().catch(e => console.error("Audio play failed", e));
-                setIsPlaying(true);
-            }
+     useEffect(() => {
+        if (open && audioRef.current) {
+            audioRef.current.load(); // Load the new source
+            audioRef.current.play().catch(e => console.error("Audio play failed", e));
+            setIsPlaying(true);
             if (randomHeights.length === 0) {
               setRandomHeights(Array.from({ length: 20 }, () => Math.random() * 80 + 20));
             }
@@ -36,7 +38,7 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
             audioRef.current.pause();
             setIsPlaying(false);
         }
-    }, [open, randomHeights.length]);
+    }, [open, audioSrc, randomHeights.length]);
 
     const togglePlay = () => {
         if (audioRef.current) {
@@ -66,11 +68,11 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-2xl bg-foreground/90 text-background border-accent/50 backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle className="text-2xl font-headline text-background">Tokenomics Explained</DialogTitle>
+          <DialogTitle className="text-2xl font-headline text-background">{title}</DialogTitle>
         </DialogHeader>
         <div className="relative aspect-video w-full rounded-lg overflow-hidden">
             <Image 
-                src="/akwaabaaudio.png" 
+                src={imageSrc}
                 alt="Akwaaba Stays Audio Visual"
                 fill
                 style={{objectFit: 'cover'}}
@@ -94,7 +96,7 @@ const AudioPlayerModal: React.FC<AudioPlayerModalProps> = ({ open, onOpenChange 
         <div className="mt-4">
             <audio 
                 ref={audioRef}
-                src="/Akwaaba_Stays__Unlocking_Luxury_Real_Estate_with_a_Three-Token_.mp4" 
+                src={audioSrc}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onEnded={() => setIsPlaying(false)}

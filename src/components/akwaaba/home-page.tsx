@@ -23,10 +23,17 @@ import LitepaperModal from './litepaper-modal';
 import WaitlistSuccessModal from './waitlist-success-modal';
 import AudioPlayerModal from './audio-player-modal';
 
+interface ModalInfo {
+  title: string;
+  audioSrc: string;
+  imageSrc: string;
+}
+
 export default function HomePage() {
   const [litepaperModalOpen, setLitepaperModalOpen] = useState(false);
   const [successModalOpen, setSuccessModalOpen] = useState(false);
   const [audioModalOpen, setAudioModalOpen] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<ModalInfo | null>(null);
 
   const handleWaitlistSubmit = () => {
     setSuccessModalOpen(true);
@@ -35,6 +42,11 @@ export default function HomePage() {
   const scrollToWaitlist = () => {
     document.getElementById('waitlist')?.scrollIntoView({ behavior: 'smooth' });
   }
+
+  const playAudio = (info: ModalInfo) => {
+    setCurrentAudio(info);
+    setAudioModalOpen(true);
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -50,8 +62,20 @@ export default function HomePage() {
         <ProblemOpportunity />
         <HowItWorks />
         <FundingPhase />
-        <TokensUtility onPlayAudio={() => setAudioModalOpen(true)} />
-        <SmartContracts />
+        <TokensUtility 
+          onPlayAudio={() => playAudio({
+            title: "Tokenomics Explained",
+            audioSrc: "/Akwaaba_Stays__Unlocking_Luxury_Real_Estate_with_a_Three-Token_.mp4",
+            imageSrc: "/akwaabaaudio.png"
+          })} 
+        />
+        <SmartContracts 
+          onPlayAudio={() => playAudio({
+            title: "Smart Contracts Explained",
+            audioSrc: "/Akwaaba_Stays__Fractional_Ownership,_Smart_Contracts,_and_Ghana.mp4",
+            imageSrc: "/akwaabaaudio2.png"
+          })}
+        />
         <Properties />
         <ImpactOps />
         <Roadmap />
@@ -65,7 +89,15 @@ export default function HomePage() {
       <ComplianceBanner />
       <LitepaperModal open={litepaperModalOpen} onOpenChange={setLitepaperModalOpen} />
       <WaitlistSuccessModal open={successModalOpen} onOpenChange={setSuccessModalOpen} />
-      <AudioPlayerModal open={audioModalOpen} onOpenChange={setAudioModalOpen} />
+      {currentAudio && (
+        <AudioPlayerModal 
+          open={audioModalOpen} 
+          onOpenChange={setAudioModalOpen}
+          title={currentAudio.title}
+          audioSrc={currentAudio.audioSrc}
+          imageSrc={currentAudio.imageSrc}
+        />
+      )}
     </div>
   );
 }

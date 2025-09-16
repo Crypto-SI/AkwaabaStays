@@ -1,6 +1,11 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { DollarSign, Gem, ShieldCheck, Vote } from 'lucide-react';
+import { DollarSign, Gem, ShieldCheck, Vote, PlayCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+
+interface SmartContractsProps {
+  onPlayAudio: () => void;
+}
 
 const contracts = [
   {
@@ -45,7 +50,7 @@ const contracts = [
   }
 ];
 
-const SmartContracts = () => {
+const SmartContracts: React.FC<SmartContractsProps> = ({ onPlayAudio }) => {
   return (
     <section className="py-16 md:py-24 bg-white/50 animate-fade-in-up">
       <div className="container mx-auto px-4 md:px-6">
@@ -56,8 +61,12 @@ const SmartContracts = () => {
           <p className="mt-4 text-lg text-muted-foreground">
             To ensure transparency, security, and automation, Akwaaba Stays will deploy a suite of audited smart contracts across the ecosystem.
           </p>
+           <Button variant="link" onClick={onPlayAudio} className="mt-4 text-accent">
+            <PlayCircle className="mr-2 h-5 w-5" />
+            Listen to the Smart Contract Strategy
+          </Button>
         </div>
-        <div className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
+        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-2">
           {contracts.map((contract, index) => (
             <Card key={index} className="bg-card shadow-lg flex flex-col">
               <CardHeader>
