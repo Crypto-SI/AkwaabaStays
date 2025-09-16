@@ -23,9 +23,9 @@ const teamMembers = [
     image: PlaceHolderImages.find(img => img.id === 'team-member-3'),
   },
   {
-    name: 'Doasyoulike Leonard',
-    role: 'Head of Community',
-    bio: 'Building a vibrant and engaged community of owners and guests.',
+    name: 'Leonard',
+    role: 'CMO',
+    bio: 'A serial entrepreneur with deep experience in community building and marketing for web3 projects.',
     image: PlaceHolderImages.find(img => img.id === 'team-member-4'),
   },
 ];
